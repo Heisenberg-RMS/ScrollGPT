@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScrollGPT</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="header">
+      <div class="brand">
+        <img src="../../assets/icons/icon48.png" alt="ScrollGPT" class="brand-icon" />
+        <div>
+          <h1>ScrollGPT</h1>
+          <p class="subtitle">Lag-Free ChatGPT Navigator</p>
+        </div>
+      </div>
+      <span id="status-pill" class="status-pill">Checking…</span>
+    </header>
+
+    <section class="stats-grid" aria-label="Conversation metrics">
+      <div class="stat-card">
+        <span class="stat-label">Total Turns</span>
+        <strong id="stat-total" class="stat-value">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">GPT Replies</span>
+        <strong id="stat-replies" class="stat-value">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Current</span>
+        <strong id="stat-current" class="stat-value">—</strong>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="control-row">
+        <div class="control-info">
+          <label for="scroll-mode">Lag-Free Scroll Engine</label>
+          <span class="hint">Skips offscreen paint &amp; layout work</span>
+        </div>
+        <select id="scroll-mode" class="select">
+          <option value="balanced">Balanced</option>
+          <option value="turbo">Turbo (Huge Chats)</option>
+          <option value="off">Off</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <label for="theme-mode">Appearance</label>
+          <span class="hint">Auto-syncs with ChatGPT</span>
+        </div>
+        <select id="theme-mode" class="select">
+          <option value="auto">Auto</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <label for="default-filter">Reply Filter</label>
+          <span class="hint">Markers &amp; Next/Prev jumps</span>
+        </div>
+        <select id="default-filter" class="select">
+          <option value="all">All Turns</option>
+          <option value="assistant">GPT Replies Only</option>
+          <option value="user">Your Prompts Only</option>
+        </select>
+      </div>
+
+      <label class="toggle-row">
+        <div class="control-info">
+          <span>Show Floating Navigator Rail</span>
+          <span class="hint">Right-edge timeline &amp; quick switcher</span>
+        </div>
+        <input id="show-rail" type="checkbox" class="toggle" />
+      </label>
+
+      <label class="toggle-row">
+        <div class="control-info">
+          <span>Auto-Refresh Tooltip Preview</span>
+          <span class="hint">Live-updates hovered previews as ChatGPT streams</span>
+        </div>
+        <input id="auto-refresh" type="checkbox" class="toggle" />
+      </label>
+    </section>
+
+    <section class="actions">
+      <button id="btn-drawer" type="button" class="btn btn-primary">Open Reply Switcher</button>
+      <div class="action-row">
+        <button id="btn-top" type="button" class="btn btn-secondary">Jump to Top</button>
+        <button id="btn-bottom" type="button" class="btn btn-secondary">Jump to Latest</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Shortcuts: <kbd>Alt+↑/↓</kbd> switch · <kbd>Alt+G</kbd> list</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
