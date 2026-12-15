@@ -3,7 +3,7 @@
   "name": "ScrollGPT — Lag-Free ChatGPT Navigator",
   "short_name": "ScrollGPT",
   "version": "1.0.0",
-  "description": "Scroll long ChatGPT conversations without lag, switch quickly between replies, and see live auto-refreshing tooltip previews with dark mode support.",
+  "description": "Lag-free scrolling for long ChatGPT chats with quick reply switching, auto-refreshing tooltip previews, and dark mode support.",
   "permissions": [
     "storage",
     "scripting"
